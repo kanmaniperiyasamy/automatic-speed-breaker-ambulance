@@ -1,0 +1,41 @@
+//UPRAK DINDA DZAKIRA SANIIIIIIIIIII XII C
+#include <Servo.h>
+Servo myservo;
+#define trigPin 5
+#define echoPin 8
+long duration;
+int distance;
+int pinServo = 9;
+
+void setup() {
+  // put your setup code here, to run once:
+pinMode (trigPin, OUTPUT);
+pinMode (echoPin, INPUT);
+Serial.begin(9600);
+
+myservo.attach(pinServo);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+digitalWrite(trigPin, LOW);
+delayMicroseconds(2);
+digitalWrite(trigPin, HIGH);
+delayMicroseconds(10);
+digitalWrite(trigPin, LOW);
+
+duration = pulseIn(echoPin, HIGH);
+distance = (duration * 0.0343)/2;
+Serial.println(distance);
+delay(50);
+
+if(distance <100){
+  myservo.write(20);
+  delay(1000);
+
+}
+else {
+  myservo.write(20);
+  delay(100);
+}
+}
